@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giới thiệu bộ phim</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background-color: #007bff;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    header h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #dfe6f0;
+    }
+
+    /* ===== MOVIE SECTION ===== */
+    .movie {
+      max-width: 900px;
+      margin: 60px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .movie h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+    }
+
+    .movie-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 30px;
+    }
+
+    .movie-content img {
+      width: 350px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .movie-info {
+      flex: 1;
+    }
+
+    .movie-info h2 {
+      margin-top: 0;
+      color: #007bff;
+    }
+
+    .movie-info p {
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #007bff;
+      color: white;
+      margin-top: 50px;
+    }
+
+    @media (max-width: 768px) {
+      .movie-content {
+        flex-direction: column;
+        align-items: center;
+      }
+      .movie-content img {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <h2>Giới thiệu phim</h2>
+    <nav>
+      <a href="index.html">Trang chủ</a>
+      <a href="gioithieu.html">Giới thiệu</a>
+      <a href="lienhe.html">Liên hệ</a>
+    </nav>
+  </header>
+
+  <!-- ===== MOVIE SECTION ===== -->
+  <section class="movie">
+    <h1>Phim: Mắt Biếc</h1>
+    <div class="movie-content">
+      <img src="https://upload.wikimedia.org/wikipedia/vi/0/0b/Mat_Biec_poster.jpg" alt="Poster phim Mắt Biếc">
+      <div class="movie-info">
+        <h2>Giới thiệu</h2>
+        <p><strong>Mắt Biếc</strong> là bộ phim tình cảm Việt Nam ra mắt năm 2019, được chuyển thể từ tiểu thuyết cùng tên của nhà văn Nguyễn Nhật Ánh.</p>
+        <p>Phim kể về mối tình đơn phương của Ngạn – chàng trai làng Đo Đo dành cho cô bạn thuở nhỏ Hà Lan. Dù tình cảm sâu đậm, nhưng Ngạn chỉ có thể đứng nhìn người con gái mình yêu rời xa quê hương, rẽ sang một hướng khác của cuộc đời.</p>
+        <p>Với bối cảnh nên thơ, âm nhạc du dương và diễn xuất đầy cảm xúc, <em>Mắt Biếc</em> mang đến cho khán giả một câu chuyện tình vừa đẹp, vừa buồn, chạm đến trái tim người xem.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    &copy; 2025 Website Giới Thiệu Phim | Thiết kế bởi Bạn
+  </footer>
+
+</body>
+</html>

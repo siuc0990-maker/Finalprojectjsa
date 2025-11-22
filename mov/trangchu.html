@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎬 Phim Studio Ghibli</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #141e30, #243b55);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+    }
+
+    /* 🌟 HEADER */
+    header {
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1000px;
+      margin: auto;
+      padding: 0 20px;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #00bcd4;
+      text-shadow: 0 0 10px #00bcd4;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #00bcd4;
+      text-shadow: 0 0 8px #00bcd4;
+    }
+
+    /* 🔍 Thanh tìm kiếm */
+    .search-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 25px 0;
+    }
+    .search-container input {
+      width: 280px;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+    }
+    .search-container button {
+      background-color: #00bcd4;
+      border: none;
+      color: white;
+      border-radius: 10px;
+      padding: 10px 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .search-container button:hover {
+      background-color: #0097a7;
+    }
+
+    /* 🎞️ Danh sách phim (5 ô / hàng) */
+    #movieList {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* Responsive: nếu nhỏ hơn 1000px thì còn 3 ô */
+    @media (max-width: 1000px) {
+      #movieList {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    /* Nếu nhỏ hơn 700px thì còn 2 ô */
+    @media (max-width: 700px) {
+      #movieList {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    /* Nếu nhỏ hơn 500px thì còn 1 ô */
+    @media (max-width: 500px) {
+      #movieList {
+        grid-template-columns: repeat(1, 1fr);
+      }
+    }
+
+    .movie-card {
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px;
+      padding: 10px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-align: center;
+    }
+    .movie-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    }
+    .movie-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .movie-card h3 {
+      margin-top: 8px;
+      font-size: 1rem;
+      color: #00bcd4;
+    }
+    .movie-card p {
+      font-size: 0.85rem;
+      color: #dcdcdc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.4);
+      margin-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🌟 HEADER -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">🎬 GhibliMovies</div>
+      <nav>
+        <a href="#">Trang chủ</a>
+        <a href="#">Phim</a>
+        <a href="amthuc.html">Ẩm thực</a>
+        <a href="Lienhe.html">Liên hệ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="text-center mt-4">🎥 Phim Studio Ghibli 🎬</h1>
+    <h5 class="text-center text-light">Khám phá những kiệt tác hoạt hình Nhật Bản</h5>
+
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="🔍 Tìm phim...">
+      <button onclick="searchFilms()">Tìm kiếm</button>
+    </div>
+
+    <div id="movieList"><p>Đang tải phim...</p></div>
+  </main>
+
+  <footer>
+    © 2025 Ghibli Movie Portal — Thiết kế bởi <strong>LLLLL</strong>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

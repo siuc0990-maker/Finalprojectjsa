@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng Ký</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      color: #fff;
+      background: radial-gradient(circle at center, #06061a, #000010);
+      position: relative;
+    }
+
+    /* Hiệu ứng khói neon */
+    .neon-bg {
+      position: absolute;
+      width: 120%;
+      height: 120%;
+      top: -10%;
+      left: -10%;
+      background: radial-gradient(circle, rgba(0,191,255,0.15) 0%, transparent 70%),
+                  radial-gradient(circle, rgba(255,0,255,0.15) 0%, transparent 70%),
+                  radial-gradient(circle, rgba(0,255,255,0.1) 0%, transparent 70%);
+      background-size: 300% 300%;
+      animation: moveGlow 15s ease-in-out infinite alternate;
+      filter: blur(80px);
+      z-index: 0;
+    }
+
+    @keyframes moveGlow {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 100%; }
+    }
+
+    /* Container chính */
+    .container {
+      position: relative;
+      background: rgba(15, 15, 40, 0.9);
+      border: 2px solid #00bfff;
+      border-radius: 20px;
+      padding: 40px 50px;
+      text-align: center;
+      box-shadow: 0 0 25px #00bfff, 0 0 60px rgba(0, 191, 255, 0.5);
+      width: 350px;
+      animation: glow 10s linear infinite;
+      z-index: 1;
+      backdrop-filter: blur(8px);
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 25px #00bfff, 0 0 60px #00bfff; }
+      50% { box-shadow: 0 0 25px #ff00ff, 0 0 60px #ff00ff; }
+      100% { box-shadow: 0 0 25px #00bfff, 0 0 60px #00bfff; }
+    }
+
+    h1 {
+      color: #00bfff;
+      font-size: 1.8em;
+      margin-bottom: 25px;
+      text-shadow: 0 0 15px #00bfff;
+      animation: titleRGB 6s linear infinite;
+    }
+
+    @keyframes titleRGB {
+      0% { color: #00bfff; text-shadow: 0 0 15px #00bfff; }
+      50% { color: #ff00ff; text-shadow: 0 0 15px #ff00ff; }
+      100% { color: #00bfff; text-shadow: 0 0 15px #00bfff; }
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid #00bfff;
+      border-radius: 10px;
+      padding: 10px;
+      color: #fff;
+      font-size: 1em;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #ff00ff;
+      box-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff;
+    }
+
+    button {
+      background: linear-gradient(90deg, #00bfff, #ff00ff);
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      color: #fff;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 600;
+      box-shadow: 0 0 15px #00bfff;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px #ff00ff;
+    }
+
+    p {
+      color: #bbb;
+      margin-top: 20px;
+      font-size: 0.95em;
+    }
+
+    a {
+      color: #00bfff;
+      text-decoration: none;
+      transition: 0.3s;
+      font-weight: 600;
+    }
+
+    a:hover {
+      color: #ff00ff;
+      text-shadow: 0 0 10px #ff00ff;
+    }
+
+    #thongbao {
+      color: #ff8080;
+      font-weight: 500;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="neon-bg"></div>
+
+  <div class="container">
+    <h1>Đăng ký tài khoản</h1>
+
+    <form>
+      <input type="text" id="username" placeholder="Tên đăng nhập" />
+      <input type="password" id="password" placeholder="Mật khẩu" />
+      <input type="password" id="confirm-password" placeholder="Xác nhận mật khẩu" />
+      <button type="button" onclick="dangky()">Đăng ký</button>
+    </form>
+
+    <p id="thongbao"></p>
+
+    <p>Đã có tài khoản? <a href="dangnhap.html">Đăng nhập ngay</a></p>
+
+    <script src="auth.js"></script>
+  </div>
+</body>
+</html>
